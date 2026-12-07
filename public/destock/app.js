@@ -8,6 +8,14 @@ const grp = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 const num = n => grp(String(Math.round(n)));
 const eur = n => (n % 1 ? n.toFixed(2).replace(".", ",").replace(/^\d+/, grp) : grp(String(n))) + " €";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Icônes au trait (même épaisseur partout)
+const IC = {
+  box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+  check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>',
+  pin: '<path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/>',
+  menu: '<path d="M4 8h16M4 16h16"/>',
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const store = {
   get: () => { try { return JSON.parse(localStorage.getItem("ce_cart") || "[]"); } catch { return []; } },
   set: v => { try { localStorage.setItem("ce_cart", JSON.stringify(v)); } catch {} },
@@ -30,15 +38,15 @@ function layout() {
   const count = store.get().length;
   $("#header").outerHTML = `
   <header class="site-header"><div class="container hbar">
-    <a class="logo" href="index.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 9 5v8l-9 5-9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg></i>COMPACK <span>DESTOCK</span></a>
+    <a class="logo" href="index.html" aria-label="Compack Destock, accueil"><img src="/assets/brand/logo-destock-blanc.png" alt="Compack Destock" width="561" height="132"></a>
     <form class="search" action="lots.html" role="search"><input name="q" type="search" placeholder="Rechercher un lot, une catégorie…" aria-label="Rechercher"><button aria-label="Lancer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></form>
-    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false">${ic("menu")}</button>
     <nav class="nav">${links.map(([h, t, k]) => `<a href="${h}" class="${page === k ? "on" : ""}">${t}</a>`).join("")}
       <a href="demande.html" class="cart">Ma demande <b id="cartcount">${count}</b></a></nav>
   </div></header>`;
   $("#footer").outerHTML = `
   <footer><div class="container fgrid">
-    <div><a class="logo" href="index.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 9 5v8l-9 5-9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg></i>COMPACK <span>DESTOCK</span></a><p>Grossiste en déstockage professionnel : lots, surstocks et fins de séries, prix HT transparents.</p></div>
+    <div><a class="logo" href="index.html" aria-label="Compack Destock, accueil"><img src="/assets/brand/logo-destock-blanc.png" alt="Compack Destock" width="561" height="132"></a><p>Grossiste en déstockage professionnel : lots, surstocks et fins de séries, prix HT transparents.</p></div>
     <div><h4>Acheter</h4><a href="lots.html">Tous les lots</a>${Object.entries(CATS).slice(0, 4).map(([k, c]) => `<a href="lots.html?cat=${k}">${c.name}</a>`).join("")}</div>
     <div><h4>Société</h4><a href="comment-ca-marche.html">Comment ça marche</a><a href="vendre.html">Vendre votre stock</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales & CGV</a></div>
     <div><h4>Contact</h4><a href="mailto:contact@compackeurodestockage.fr">contact@compackeurodestockage.fr</a><p>France · Vente réservée aux professionnels<br>Réponse sous 24 h ouvrées</p></div>
@@ -60,9 +68,9 @@ const tile = l => `<article class="tile">${vis(l)}<div class="body">
   <div class="foot"><div class="price">${priceBlock(l)}</div>
   <a class="btn ghost block" style="margin-top:12px" href="lot.html?ref=${l.ref}">Voir le détail</a></div></div></article>`;
 const row = l => `<article class="row">${vis(l)}
-  <div class="main"><div>${badge(l)} <small style="color:var(--muted)">Réf. ${l.ref} · ${esc(l.sub)}</small></div>
+  <div class="main"><div>${badge(l)} <small style="color:var(--muted)">${esc(l.sub)}</small></div>
   <h3><a href="lot.html?ref=${l.ref}">${esc(l.t)}</a></h3>
-  <div class="meta">${l.qty ? `<span>📦 ${num(l.qty)} ${esc(l.ul)}${l.qty > 1 && !l.ul.endsWith("s") ? "s" : ""}</span>` : `<span>📦 ${esc(l.note)}</span>`}<span>✅ ${esc(l.cond)}</span><span>📍 ${esc(l.loc)}</span></div>
+  <div class="meta">${l.qty ? `<span>${ic("box")}${num(l.qty)} ${esc(l.ul)}${l.qty > 1 && !l.ul.endsWith("s") ? "s" : ""}</span>` : `<span>${ic("box")}${esc(l.note)}</span>`}<span>${ic("check")}${esc(l.cond)}</span><span>${ic("pin")}${esc(l.loc)}</span></div>
   <p>${esc(l.desc)}</p></div>
   <div class="side"><div class="price">${priceBlock(l)}</div>
   <div style="display:grid;gap:8px;min-width:0"><a class="btn primary" href="lot.html?ref=${l.ref}">Voir le lot</a>${l.sold ? "" : `<button class="btn ghost" data-add="${l.ref}">${l.price ? "Ajouter à ma demande" : "Demander le prix"}</button>`}</div></div></article>`;
@@ -74,7 +82,9 @@ function home() {
   const categoryPhotos = { cuisine: "SD-080", maison: "SD-082", textile: "SD-025", mode: "SD-076", enfant: "SD-015", outillage: "SD-087", hightech: "SD-016", sport: "SD-006", autre: "SD-031" };
   // Photo de la catégorie : photo choisie pour les catégories d'origine, sinon la photo d'un lot de la catégorie
   const catPhoto = k => k === "autre" ? "assets/illustrations/logistics.jpg" : categoryPhotos[k] ? `/assets/lots/${categoryPhotos[k]}-1.jpg` : (LOTS.find(l => l.cat === k && l.imgs[0]) || { imgs: ["assets/illustrations/warehouse.jpg"] }).imgs[0];
-  $("#cats").innerHTML = Object.entries(CATS).map(([k, c]) => `<a class="cat cat-${k}" href="lots.html?cat=${k}"><div class="cat-photo"><img src="${catPhoto(k)}" alt="" loading="lazy" width="240" height="240"><span class="cat-arrow" aria-hidden="true">↗</span></div><div class="cat-label"><b>${c.name}</b><small>${counts(k)} lot${counts(k) > 1 ? "s" : ""}</small></div></a>`).join("");
+  const catHtml = dup => Object.entries(CATS).map(([k, c]) => `<a class="cat cat-${k}" href="lots.html?cat=${k}"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}><div class="cat-photo"><img src="${catPhoto(k)}" alt="" loading="lazy" width="240" height="240"><span class="cat-arrow" aria-hidden="true">↗</span></div><div class="cat-label"><b>${c.name}</b><small>${counts(k)} lot${counts(k) > 1 ? "s" : ""}</small></div></a>`).join("");
+  $("#cats").innerHTML = catHtml(false) + catHtml(true);
+  slider($(".marquee"));
   $("#latest").innerHTML = [...LOTS].filter(l => !l.sold).sort((a, b) => b.n - a.n).slice(0, 6).map(tile).join("");
   $("#s-lots").textContent = LOTS.length;
   $("#s-pcs").textContent = num(LOTS.filter(l => !l.sold).reduce((s, l) => s + (l.qty || 0), 0));
@@ -156,7 +166,7 @@ function detail() {
     <div class="qtyrow"><label for="n" style="align-self:center;font-weight:700;font-size:14px">Nb. de lots</label><input id="n" type="number" min="1" max="9" value="1"></div>
     <button class="btn primary lg block" id="add" ${l.sold ? "disabled" : ""}>${l.sold ? "Lot vendu" : l.price ? "Demander ce lot" : "Demander le prix"}</button>
     <a class="btn ghost block" style="margin-top:10px" href="contact.html?ref=${l.ref}">Poser une question</a>
-    <ul class="trust"><li>✔ Quantités vérifiées avant expédition</li><li>✔ Prix HT, TVA et transport indiqués sur le devis</li><li>✔ Réponse commerciale sous 24 h ouvrées</li></ul>
+    <ul class="trust"><li>Quantités vérifiées avant expédition</li><li>Prix HT, TVA et transport indiqués sur le devis</li><li>Réponse commerciale sous 24 h ouvrées</li></ul>
   </aside>`;
   document.querySelectorAll(".th").forEach(b => b.onclick = () => { const k = +b.dataset.k, main = $(".detail .panel .vis"); main.querySelector("img").src = l.imgs[k]; });
   $("#add").onclick = () => { addToCart(l.ref, Math.max(1, +$("#n").value || 1)); location.href = "demande.html"; };
@@ -211,15 +221,83 @@ async function paiement() {
   for (let k = 0; k < 4 && !o.error && o.paymentStatus !== "payee" && !o.payUrl; k++) { await new Promise(r => setTimeout(r, 2500)); o = await check(); }
   if (o.error) { $("#pres").innerHTML = `<div class="msg err">${esc(o.error)}</div><p>Contactez-nous si le problème persiste.</p>`; return; }
   const paid = o.paymentStatus === "payee";
-  $("#ptitle").textContent = paid ? "Paiement reçu, merci !" : "Paiement en attente";
+  $("#ptitle").textContent = paid ? "Paiement reçu, merci." : "Paiement en attente";
   $("#pres").innerHTML = `${paid ? `<div class="msg ok">Le paiement de la commande <b>${esc(o.id)}</b> est confirmé. Notre équipe prépare votre commande et revient vers vous pour l'enlèvement ou la livraison.</div>` : `<div class="msg err">Le paiement de la commande <b>${esc(o.id)}</b> n'est pas encore confirmé.</div>`}
     <p>Montant : <b>${eur(o.totalTTC)} TTC</b> (${eur(o.totalHT)} HT)</p>
     ${o.payUrl ? `<a class="btn primary lg" href="${esc(o.payUrl)}">Finaliser le paiement</a>` : ""}
     <p style="margin-top:16px"><a href="contact.html">Une question ? Contactez-nous</a></p>`;
 }
 
+/* ---------- mouvement : apparition douce au défilement ---------- */
+/* Bande des univers : défile seule, et se fait glisser à la main (souris, doigt, pavé tactile) */
+function slider(box) {
+  if (!box) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEED = 0.45; // px par image (~27 px/s)
+  let x = 0, paused = false, resumeAt = 0, drag = null, moved = false;
+  const half = () => box.scrollWidth / 2;
+  const wrap = () => { const h = half(); if (h <= 0) return; if (box.scrollLeft > h + 1) box.scrollLeft -= h; else if (box.scrollLeft < 1) box.scrollLeft += h; x = box.scrollLeft; };
+  const hold = (ms = 1800) => { resumeAt = performance.now() + ms; };
+  box.addEventListener("mouseenter", () => paused = true);
+  box.addEventListener("mouseleave", () => { paused = false; hold(400); });
+  box.addEventListener("focusin", () => paused = true);
+  box.addEventListener("focusout", () => paused = false);
+  box.addEventListener("touchstart", () => hold(1e9), { passive: true });
+  box.addEventListener("touchend", () => hold(), { passive: true });
+  box.addEventListener("wheel", () => hold(), { passive: true });
+  box.addEventListener("scroll", () => { if (!drag) wrap(); }, { passive: true });
+  // glisser à la souris
+  box.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button) return;
+    drag = { sx: e.clientX, sl: box.scrollLeft, v: 0, lx: e.clientX, lt: performance.now() }; moved = false;
+    box.classList.add("grab");
+  });
+  addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.sx; if (Math.abs(dx) > 5) moved = true;
+    box.scrollLeft = drag.sl - dx; wrap(); drag.sl = box.scrollLeft + dx;
+    const t = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(1, t - drag.lt); drag.lx = e.clientX; drag.lt = t;
+  });
+  addEventListener("pointerup", () => {
+    if (!drag) return;
+    let v = -drag.v * 16; drag = null; box.classList.remove("grab"); hold();
+    const glide = () => { if (Math.abs(v) < .3 || drag) return; box.scrollLeft += v; wrap(); v *= .94; requestAnimationFrame(glide); };
+    if (!reduce) requestAnimationFrame(glide);
+  });
+  box.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  box.addEventListener("dragstart", e => e.preventDefault());
+  if (reduce) return;
+  requestAnimationFrame(() => { box.scrollLeft = x = 1; });
+  const tick = () => {
+    if (!paused && !drag && performance.now() > resumeAt && box.scrollWidth > box.clientWidth) {
+      if (Math.abs(box.scrollLeft - x) > 2) x = box.scrollLeft; // l'utilisateur a bougé la bande
+      x += SPEED; box.scrollLeft = x; if (box.scrollLeft >= half()) { x -= half(); box.scrollLeft = x; }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function motion() {
+  const head = $(".site-header");
+  const onScroll = () => head && head.classList.toggle("scrolled", scrollY > 4);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const SEL = ".hero-content>*,.hero-caption,.hero-stats>div,.sec-head,.cat,.tile,.row,.step,.zones-copy>*,.zmap,.cta-band,.panel,.page-title,.resultbar,.faq details,main.container>h2";
+  const io = new IntersectionObserver(es => {
+    es.filter(e => e.isIntersecting).forEach((e, k) => {
+      const el = e.target; io.unobserve(el);
+      el.style.transitionDelay = Math.min(k, 9) * 70 + "ms"; el.classList.add("in");
+      setTimeout(() => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, 1150 + Math.min(k, 9) * 70);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  const watch = root => { if (root.nodeType !== 1) return; [...(root.matches(SEL) ? [root] : []), ...root.querySelectorAll(SEL)].forEach(el => { if (el._rv) return; el._rv = 1; el.classList.add("rv"); io.observe(el); }); };
+  watch(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(watch))).observe(document.body, { childList: true, subtree: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  layout();
+  layout(); motion();
   const p = document.body.dataset.page;
   ({ home, lots: catalogue, lot: detail, cart: demande, paiement }[p] || (() => {}))();
   simpleForm("#contactform", "<b>Message envoyé.</b> Nous vous répondons sous 24 h ouvrées.");
