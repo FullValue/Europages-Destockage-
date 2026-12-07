@@ -7,17 +7,57 @@
 <body data-page="home"><div id="header"></div>
 
 <main>
-<section class="mhero container"><div class="grid2">
-  <div class="hcard main"><div class="art" id="heroart"></div><span class="pill">Arrivages chaque semaine</span>
-    <h1>Du neuf, à prix de déstockage.</h1><p>Fins de séries, surstocks de marques : jusqu'à -70 % sur la maison, la mode, la cuisine et le high-tech.</p>
-    <div class="hcta"><a class="btn ink" href="boutique.html">Découvrir la boutique</a><a class="btn line" href="boutique.html?promo=1">Voir les promos</a></div></div>
-  <div class="hcard side"><span class="pill">Livraison</span><h2>Offerte dès <span id="free">60 €</span> d'achat</h2><p style="margin:0 0 24px">Expédition sous 48 h, retours gratuits pendant 14 jours.</p><div><a class="btn white" href="boutique.html">J'en profite</a></div></div>
-</div>
-<div class="perks"><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></i><div><b>Prix cassés</b>Jusqu'à -70 %</div></div><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>100 % neuf</b>Produits contrôlés</div></div><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><div><b>Expédié sous 48 h</b>Depuis la France</div></div><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg></i><div><b>Retours 14 jours</b>Satisfait ou remboursé</div></div></div>
-</section>
-<section class="sec container"><div class="shead"><h2>Les rayons</h2><a href="boutique.html">Tout voir →</a></div></section>
-<div class="marquee" aria-label="Rayons"><div class="mtrack catgrid" id="cats"></div></div>
-<section class="sec container" style="padding-top:0"><div class="shead"><h2>Meilleures affaires</h2><a href="boutique.html">Tout voir →</a></div><div class="pgrid" id="deals"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
-<section class="sec container" style="padding-top:0"><div class="shead"><h2>Nos coups de cœur</h2><a href="boutique.html">Tout voir →</a></div><div class="pgrid" id="feat"></div></section>
+  <section class="mhero container" aria-labelledby="market-title">
+    <div class="hero-grid">
+      <div class="campaign campaign--hero">
+        <div class="campaign-copy">
+          <p class="campaign-label">Arrivages chaque semaine</p>
+          <h1 id="market-title">Du neuf,<br> à prix de déstockage.</h1>
+          <p>Fins de séries et surstocks de marques pour la maison, la cuisine, la mode et le high-tech.</p>
+          <div class="campaign-actions">
+            <a class="btn ink" href="boutique.html">Découvrir la boutique <span aria-hidden="true">→</span></a>
+            <a class="btn line" href="boutique.html?promo=1">Voir les promos</a>
+          </div>
+        </div>
+        <div class="campaign-art"><img src="banners/destockage.webp" width="1200" height="800" alt="" fetchpriority="high"></div>
+      </div>
+      <div class="campaign campaign--delivery">
+        <div class="campaign-copy">
+          <h2>Livraison offerte <span class="delivery-threshold">dès <b id="free">60 €</b> d’achat</span></h2>
+          <p>Expédition sous 48 h ouvrées</p>
+          <a class="campaign-link" href="cgv.html#livraison">Conditions de livraison <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="campaign-art"><img src="banners/livraison.webp" width="720" height="480" alt=""></div>
+      </div>
+    </div>
+    <div class="perks"><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></i><div><b>Prix cassés</b>Bons plans en boutique</div></div><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>100 % neuf</b>Produits contrôlés</div></div><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><div><b>Expédié sous 48 h</b>Depuis la France</div></div><div class="perk"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg></i><div><b>Retours 14 jours</b>Satisfait ou remboursé</div></div></div>
+  </section>
+
+  <section class="sec container"><div class="shead"><h2>Les rayons</h2><a href="boutique.html">Tout voir →</a></div></section>
+  <div class="marquee" aria-label="Rayons"><div class="mtrack catgrid" id="cats"></div></div>
+
+  <section class="campaign campaign--cuisine campaign--feature container" aria-labelledby="campaign-cuisine">
+    <div class="campaign-copy">
+      <p class="campaign-label">Cuisine &amp; électroménager</p>
+      <h2 id="campaign-cuisine">Équipez votre cuisine à petit prix</h2>
+      <p>Poêles, accessoires et petit électroménager pour cuisiner au quotidien.</p>
+      <a class="btn ink" href="boutique.html?cat=cuisine">Explorer le rayon cuisine <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="campaign-art"><img src="banners/cuisine.webp" width="1320" height="880" alt="" loading="lazy" decoding="async"></div>
+  </section>
+
+  <section class="sec container"><div class="shead"><h2>Meilleures affaires</h2><a href="boutique.html">Tout voir →</a></div><div class="pgrid" id="deals"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+
+  <section class="campaign campaign--mode campaign--feature container" aria-labelledby="campaign-mode">
+    <div class="campaign-copy">
+      <p class="campaign-label">Mode &amp; chaussures</p>
+      <h2 id="campaign-mode">De bonnes affaires de la tête aux pieds</h2>
+      <p>Des baskets aux jeans, retrouvez vos essentiels à prix de déstockage.</p>
+      <a class="btn ink" href="boutique.html?cat=mode">Explorer le rayon mode <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="campaign-art"><img src="banners/mode.webp" width="1320" height="880" alt="" loading="lazy" decoding="async"></div>
+  </section>
+
+  <section class="sec container"><div class="shead"><h2>Nos coups de cœur</h2><a href="boutique.html">Tout voir →</a></div><div class="pgrid" id="feat"></div></section>
 </main>
 <div id="footer"></div><script src="market.js"></script></body></html>

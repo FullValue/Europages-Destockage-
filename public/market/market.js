@@ -80,8 +80,6 @@ const pic = (p, alt = "", attrs = "") => p.images[0] ? `<img src="${p.images[0]}
 function home() {
   const feat = PRODUCTS.filter(p => p.featured && p.stock > 0);
   const deals = [...PRODUCTS].filter(p => p.stock > 0).sort((a, b) => pct(b) - pct(a)).slice(0, 8);
-  const hero = feat.find(p => p.images[0]) || PRODUCTS.find(p => p.images[0]);
-  if (hero) $("#heroart").innerHTML = `<img src="${hero.images[0]}" alt="">`;
   // Rayons : bande qui défile en continu (le contenu est doublé pour boucler sans saut)
   const ray = Object.entries(SETTINGS.categories).filter(([k]) => PRODUCTS.some(p => p.cat === k));
   const rayon = (k, c, dup) => `<a href="boutique.html?cat=${k}"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}><i>${c.icon}</i>${esc(c.name)}<small>${((n) => `${n} produit${n > 1 ? "s" : ""}`)(PRODUCTS.filter(p => p.cat === k).length)}</small></a>`;
@@ -309,7 +307,7 @@ function motion() {
   const onScroll = () => head && head.classList.toggle("scrolled", scrollY > 4);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const SEL = ".hcard,.perk,.shead,.marquee,.pcard,.panel,.gallery,.pinfo,.desc,.page-h,.toolbar,.success>*,.prose>*";
+  const SEL = ".perk,.shead,.marquee,.pcard,.panel,.gallery,.pinfo,.desc,.page-h,.toolbar,.success>*,.prose>*";
   const io = new IntersectionObserver(es => {
     es.filter(e => e.isIntersecting).forEach((e, k) => {
       const el = e.target; io.unobserve(el);
