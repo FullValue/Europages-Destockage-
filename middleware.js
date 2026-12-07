@@ -3,7 +3,7 @@
 //   compack-market.com  → Compack Market  (dossier public/market)
 //   europages-destockage.vercel.app → accueil, /destock/, /market/ et /admin/ (inchangé)
 // Sur les domaines publics, l'admin renvoie vers l'adresse Vercel, et les liens entre sites
-// renvoient vers le bon domaine. L'API (/api) et les photos des lots (/assets/lots, /assets/uploads)
+// renvoient vers le bon domaine. L'API (/api) et les photos des lots (/assets/lots, /assets/uploads, /assets/brand)
 // sont communes et ne passent pas par ici.
 import { next, rewrite } from "@vercel/functions"
 
@@ -11,7 +11,7 @@ const SITES = { "compack-destock.com": "destock", "compack-market.com": "market"
 const DOMAIN = { destock: "compack-destock.com", market: "compack-market.com" }
 const ADMIN = "https://europages-destockage.vercel.app/admin/"
 
-export const config = { matcher: "/((?!api/|assets/lots/|assets/uploads/).*)" }
+export const config = { matcher: "/((?!api/|assets/lots/|assets/uploads/|assets/brand/).*)" }
 
 const under = (path, dir) => path === "/" + dir || path.startsWith("/" + dir + "/")
 
