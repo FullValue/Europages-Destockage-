@@ -5,7 +5,7 @@
   "gender": "Homme",
   "collection": "La Merveille",
   "price": 250.0,
-  "size": "50 ml",
+  "size": "100 ml",
   "intro": "Une composition sombre et magnétique où les agrumes épicés se fondent dans des bois profonds et une chaleur ambrée.",
   "notes": {
    "top": "bergamote, baies de genièvre, poivre résineux",
@@ -13,7 +13,12 @@
    "base": "bois de cèdre, muscs ambrés, vanille, coumarine"
   },
   "image": "risha/assets/produits/labradorite.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/labradorite.jpg",
+   "mobile": ""
+  }
  },
  {
   "handle": "chrosite",
@@ -21,7 +26,7 @@
   "gender": "Homme",
   "collection": "La Merveille",
   "price": 250.0,
-  "size": "50 ml",
+  "size": "100 ml",
   "intro": "Un boisé floral vibrant, ouvert par l’éclat de l’orange et traversé par une rose épicée sur un sillage doux et structuré.",
   "notes": {
    "top": "orange amère, pin, baies de genièvre",
@@ -29,7 +34,12 @@
    "base": "cèdre de Virginie, vanille, baumes, muscs boisés"
   },
   "image": "risha/assets/produits/chrosite.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/chrosite.jpg",
+   "mobile": ""
+  }
  },
  {
   "handle": "brown-amber",
@@ -37,7 +47,7 @@
   "gender": "Homme",
   "collection": "La Merveille",
   "price": 250.0,
-  "size": "50 ml",
+  "size": "100 ml",
   "intro": "Une lumière hespéridée glisse vers un cœur floral aromatique avant de se poser sur un ambre musqué, doux et enveloppant.",
   "notes": {
    "top": "bergamote, citron, zestes d’agrumes",
@@ -45,7 +55,12 @@
    "base": "ambre, muscs, bois ambrés, lactones veloutées"
   },
   "image": "risha/assets/produits/brown-amber.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/brown-amber.jpg",
+   "mobile": ""
+  }
  },
  {
   "handle": "thulite",
@@ -53,7 +68,7 @@
   "gender": "Homme",
   "collection": "La Merveille",
   "price": 250.0,
-  "size": "50 ml",
+  "size": "100 ml",
   "intro": "Un parfum boisé rosé au caractère affirmé : la fraîcheur de la bergamote rencontre des épices sensuelles et un fond terreux, chaud et élégant.",
   "notes": {
    "top": "bergamote, géranium, baies de genièvre",
@@ -61,7 +76,12 @@
    "base": "cèdre de l’Atlas, cèdre de Virginie, vanille, muscs"
   },
   "image": "risha/assets/produits/thulite.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/thulite.jpg",
+   "mobile": ""
+  }
  },
  {
   "handle": "goldstone",
@@ -69,7 +89,7 @@
   "gender": "Homme",
   "collection": "La Merveille",
   "price": 250.0,
-  "size": "50 ml",
+  "size": "100 ml",
   "intro": "Une signature lumineuse et raffinée, où la bergamote et la fleur d’oranger révèlent un bouquet blanc posé sur des bois vanillés.",
   "notes": {
    "top": "bergamote, agrumes, fleur d’oranger",
@@ -77,7 +97,12 @@
    "base": "cèdre de Virginie, vanille, coumarine, muscs boisés"
   },
   "image": "risha/assets/produits/goldstone.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/goldstone.jpg",
+   "mobile": ""
+  }
  },
  {
   "handle": "goldonite",
@@ -85,7 +110,7 @@
   "gender": "Homme",
   "collection": "La Merveille",
   "price": 250.0,
-  "size": "50 ml",
+  "size": "100 ml",
   "intro": "Un éclat doré de bergamote et de néroli s’épanouit en jasmin, puis s’attarde dans un sillage boisé, vanillé et délicatement épicé.",
   "notes": {
    "top": "bergamote, néroli, agrumes pétillants",
@@ -93,7 +118,12 @@
    "base": "cèdre, vanille, fève tonka, muscs ambrés"
   },
   "image": "risha/assets/produits/goldonite.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/goldonite.jpg",
+   "mobile": ""
+  }
  },
  {
   "handle": "tiger-oud-rouge",
@@ -109,7 +139,12 @@
    "base": "cèdre de Virginie, muscs ambrés, vanille, coumarine"
   },
   "image": "risha/assets/produits/tiger-oud-rouge.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Huile de parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/tiger-oud-rouge.jpg",
+   "mobile": "risha/assets/fonds/tiger-oud-rouge-mobile.jpg"
+  }
  },
  {
   "handle": "howlite-musk",
@@ -125,7 +160,12 @@
    "base": "muscs blancs, vanille, bois ambrés"
   },
   "image": "risha/assets/produits/howlite-musk.jpg",
-  "stock": 2273
+  "stock": 2273,
+  "type": "Huile de parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/howlite-musk.jpg",
+   "mobile": "risha/assets/fonds/howlite-musk-mobile.jpg"
+  }
  },
  {
   "handle": "jade-safran",
@@ -141,7 +181,12 @@
    "base": "santal, cèdre, muscs, coumarine"
   },
   "image": "risha/assets/produits/jade-safran.jpg",
-  "stock": 2272
+  "stock": 2272,
+  "type": "Huile de parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/jade-safran.jpg",
+   "mobile": "risha/assets/fonds/jade-safran-mobile.jpg"
+  }
  },
  {
   "handle": "macylic-sandal-wood",
@@ -157,7 +202,12 @@
    "base": "bois de santal, cèdre de Virginie, vanille, muscs boisés"
   },
   "image": "risha/assets/produits/macylic-sandal-wood.jpg",
-  "stock": 2272
+  "stock": 2272,
+  "type": "Huile de parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/macylic-sandal-wood.jpg",
+   "mobile": "risha/assets/fonds/macylic-sandal-wood-mobile.jpg"
+  }
  },
  {
   "handle": "pink-quartz",
@@ -173,6 +223,11 @@
    "base": "santal, muscs, baumes, bois ambrés"
   },
   "image": "risha/assets/produits/pink-quartz.jpg",
-  "stock": 2272
+  "stock": 2272,
+  "type": "Huile de parfum",
+  "bg": {
+   "desktop": "risha/assets/fonds/pink-quartz.jpg",
+   "mobile": "risha/assets/fonds/pink-quartz-mobile.jpg"
+  }
  }
 ]

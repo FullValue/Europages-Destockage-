@@ -12,47 +12,56 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/collection-hero.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,700;1,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
 <link rel="preload" href="assets/fonts/BlackseasFree.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(d,w){var h=d.documentElement;h.classList.add("js");var r=w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)h.classList.add("motion");try{if(r||sessionStorage.getItem("risha_pl"))h.classList.add("pl-skip")}catch(e){}setTimeout(function(){h.classList.add("is-ready");if(!w.__risha)h.classList.remove("motion")},3500)})(document,window)</script>
+<script>(function(d,w){var h=d.documentElement;h.classList.add("js");if(!(w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("motion");setTimeout(function(){if(!w.__risha)h.classList.remove("motion")},3500)})(document,window)</script>
 <link rel="stylesheet" href="risha.css">
 </head>
-<body data-page="cart">
-<div class="preloader" id="preloader" role="status" aria-label="Chargement de Risha">
-  <div class="preloader__halo" aria-hidden="true"></div>
-  <div class="preloader__sig" aria-hidden="true"><strong>Risha</strong><span>Paris · Marrakech</span><i></i><small>La Merveille</small></div>
-  <button type="button" class="preloader__skip">Passer l’intro</button>
-</div>
+<body data-page="cart" class="risha-premium">
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="top">
-  <div class="announce"><p style="margin:0">Livraison offerte dès <b data-free>75,00&nbsp;€</b></p><i aria-hidden="true"></i><p style="margin:0" class="ann-2">Extrait de parfum · Paris — Marrakech</p></div>
-  <header class="hdr">
-    <div class="hdr__in">
-      <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
-      <nav class="hdr__nav" aria-label="Navigation principale">
-        <a href="boutique.html">Parfums</a>
-        <a href="boutique.html?g=homme">Homme</a>
-        <a href="boutique.html?g=femme">Femme</a>
-        <a href="index.html#maison">La Maison</a>
+<div class="ann" role="note" aria-label="Annonce"><div class="ann__track" aria-hidden="true"><div class="ann__group"><span>Un parfum acheté, un don à l’association Compack</span><span>Un parfum acheté, un don à l’association Compack</span><span>Un parfum acheté, un don à l’association Compack</span><span>Un parfum acheté, un don à l’association Compack</span></div><div class="ann__group"><span>Un parfum acheté, un don à l’association Compack</span><span>Un parfum acheté, un don à l’association Compack</span><span>Un parfum acheté, un don à l’association Compack</span><span>Un parfum acheté, un don à l’association Compack</span></div></div><p class="vh">Un parfum acheté, un don à l’association Compack</p></div>
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <div class="hdr__left">
+      <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10h22M5 16h22M5 22h22"/></svg></button>
+      <nav class="hdr__links" aria-label="Navigation principale">
+        <a href="boutique.html">Tous les parfums <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <a href="boutique.html?c=parfums">Parfums</a>
+        <a href="boutique.html?c=huiles" class="is-pill">Huiles de parfum</a>
       </nav>
-      <a class="hdr__logo" href="index.html" aria-label="Risha, retour à l’accueil"><span class="wordmark">Risha</span><small aria-hidden="true">La Merveille</small></a>
-      <div class="hdr__right">
-        <a class="hdr__link" href="contact.html">Contact</a>
-        <a class="hdr__cart" href="panier.html" aria-current="page" aria-label="Panier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.2a1.5 1.5 0 0 1-1.5 1.3H8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="lbl">Panier</span> <b data-count>0</b></a>
-      </div>
     </div>
-  </header>
+    <a class="hdr__logo" href="index.html" aria-label="Risha, retour à l’accueil"><img src="assets/img/logo-risha.png" alt="Risha — Paris-Marrakech" width="583" height="249"></a>
+    <div class="hdr__right">
+      <span class="hdr__market">FR | EUR €</span>
+      <button type="button" class="hdr__search" data-search aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Recherche</span></button>
+      <button type="button" class="hdr__search-m" data-search aria-controls="search" aria-label="Rechercher un parfum"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <a class="hdr__cart" href="panier.html" aria-label="Panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 9.2h18.4l-2.1 10a1.6 1.6 0 0 1-1.6 1.3H6.5a1.6 1.6 0 0 1-1.6-1.3Z"/><path d="m7.6 9.2 3.2-5.4M16.4 9.2l-3.2-5.4"/></svg><span class="lbl">Panier (<b data-count>0</b>)</span></a>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu__head"><img src="assets/img/logo-risha.png" alt="Risha" width="583" height="249"><button type="button" class="menu__close" aria-label="Fermer le menu">×</button></div>
+    <nav aria-label="Navigation mobile">
+      <a href="boutique.html">Toute la collection <small data-n="">11</small></a>
+      <a href="boutique.html?c=parfums">Parfums <small data-n="Parfum">06</small></a>
+      <a href="boutique.html?c=huiles">Huiles de parfum <small data-n="Huile de parfum">05</small></a>
+      <a href="index.html#maison">La Maison <small>→</small></a>
+      <a href="contact.html">Nous contacter <small>→</small></a>
+      <a href="contact.html#suivi">Suivre une commande <small>→</small></a>
+      <a href="panier.html">Panier <small data-count>0</small></a>
+    </nav>
+    <p class="menu__foot">Maison de parfum · Paris — Marrakech</p>
+  </div>
 </div>
-<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="menu__head"><span class="wordmark">Risha</span><button type="button" class="menu__close" aria-label="Fermer le menu">×</button></div>
-  <nav aria-label="Navigation mobile">
-    <a href="boutique.html">Tous les parfums <small>11</small></a>
-    <a href="boutique.html?g=homme">Homme <small>→</small></a>
-    <a href="boutique.html?g=femme">Femme <small>→</small></a>
-    <a href="index.html#maison">La Maison <small>→</small></a>
-    <a href="contact.html">Contact <small>→</small></a>
-    <a href="panier.html">Panier <small data-count>0</small></a>
-  </nav>
-  <p class="menu__foot">Maison de parfum · Paris — Marrakech</p>
+<div class="search" id="search" aria-hidden="true">
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Rechercher un parfum">
+    <div class="search__top"><p>Rechercher</p><button type="button" class="search__close" aria-label="Fermer la recherche">×</button></div>
+    <form class="search__field" role="search" action="boutique.html"><label class="vh" for="q">Rechercher un parfum ou une note</label><input id="q" name="q" type="search" placeholder="Un parfum, une note…" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></form>
+    <ul class="search__res" id="search-res" aria-live="polite"></ul>
+  </div>
 </div>
 <main id="main">
 <div class="page">
@@ -63,14 +72,26 @@
   </div>
 </div>
 </main>
-<footer class="foot">
-  <div class="foot__grid">
-    <div class="foot__brand"><a href="index.html" aria-label="Risha, accueil"><span class="wordmark">Risha</span></a><p>Maison de parfum entre Paris et Marrakech. Onze pierres, onze sillages : la collection La Merveille.</p></div>
-    <div><h2>La collection</h2><ul><li><a href="boutique.html">Tous les parfums</a></li><li><a href="boutique.html?g=homme">Parfums homme</a></li><li><a href="boutique.html?g=femme">Parfums femme</a></li></ul></div>
-    <div><h2>La Maison</h2><ul><li><a href="index.html#maison">Notre manifeste</a></li><li><a href="contact.html">Nous contacter</a></li><li><a href="contact.html#suivi">Suivre une commande</a></li></ul></div>
-    <div><h2>Informations</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#cgv">Conditions de vente</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="panier.html">Mon panier</a></li></ul></div>
+<footer class="foot" role="contentinfo">
+  <div class="foot__shell">
+    <p class="foot__kicker">Risha · La Merveille · Paris · Marrakech</p>
+    <div class="foot__top">
+      <nav aria-label="Boutique"><p class="foot__title">Boutique</p><ul class="foot__links"><li><a href="boutique.html?c=parfums">Parfums</a></li><li><a href="boutique.html?c=huiles">Huiles de parfum</a></li><li><a href="boutique.html">La Merveille</a></li><li><a href="boutique.html">Tous les sillages</a></li></ul></nav>
+      <nav aria-label="La maison"><p class="foot__title">La maison</p><ul class="foot__links"><li><a href="index.html#maison">La maison</a></li><li><a href="contact.html">Nous contacter</a></li><li><a href="contact.html#suivi">Suivre une commande</a></li><li><a href="mentions-legales.html">Informations légales</a></li></ul></nav>
+      <section class="foot__news" aria-labelledby="news-t">
+        <div class="foot__news-in">
+          <div><h2 id="news-t"><span>Entrez dans</span><span>l’univers Risha</span></h2><p>Recevez les histoires de nos sillages, nos nouveautés et nos invitations privées.</p></div>
+          <form class="foot__form" id="newsf" novalidate><label class="vh" for="news-email">Adresse e-mail</label><input id="news-email" name="email" type="email" autocomplete="email" autocapitalize="off" placeholder="Votre adresse e-mail" required><button type="submit" aria-label="S’inscrire"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></button><p class="foot__msg" id="news-msg" role="status" aria-live="polite"></p></form>
+        </div>
+      </section>
+    </div>
+    <div class="foot__base">
+      <div>Livraison offerte<br>dès <span data-free>75,00&nbsp;€</span></div>
+      <a class="foot__seal" href="index.html" aria-label="Risha — Accueil"><span>R</span></a>
+      <p class="foot__origin">Paris — Marrakech<br>France · EUR €</p>
+    </div>
+    <div class="foot__legal"><p>© 2026 Risha. Tous droits réservés.</p><div><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#cgv">Conditions de vente</a><a href="mentions-legales.html#donnees">Confidentialité</a></div></div>
   </div>
-  <div class="foot__base"><span>© 2026 Risha · Maison de parfum</span><span>Paiement sécurisé · Livraison offerte dès <span data-free>75,00&nbsp;€</span></span></div>
 </footer>
 <script src="risha.js" defer></script>
 </body>

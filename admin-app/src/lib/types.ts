@@ -7,8 +7,8 @@ export interface Product {
   destock: { active: boolean; ref?: string; title?: string; lotQty?: number | null; lotPrice?: number | null; status?: string; tag?: string; note?: string }
   market: { active: boolean; title?: string; price?: number | null; compareAt?: number | null; featured?: boolean }
   risha?: {
-    active: boolean; handle?: string; title?: string; price?: number | null; compareAt?: number | null; size?: string; gender?: string; collection?: string
-    notes?: { top?: string; heart?: string; base?: string }; noteImages?: { top?: string; heart?: string; base?: string }; featured?: boolean; order?: number
+    active: boolean; handle?: string; title?: string; price?: number | null; compareAt?: number | null; size?: string; type?: string; gender?: string; collection?: string
+    notes?: { top?: string; heart?: string; base?: string }; noteImages?: { top?: string; heart?: string; base?: string }; featured?: boolean; order?: number; bg?: { desktop?: string; mobile?: string }
   }
 }
 export interface HistoryEntry { at: string; status: string; by: string }

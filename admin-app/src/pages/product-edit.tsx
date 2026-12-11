@@ -178,6 +178,7 @@ export function ProductEditPage({ id }: { id: string }) {
                 <Field label="Collection"><Input placeholder="La Merveille" value={r?.collection || ""} onChange={e => rs({ collection: e.target.value })} /></Field>
                 <Field label="Genre"><SelectField value={r?.gender || "Homme"} onChange={v => rs({ gender: v })} options={["Homme", "Femme", "Mixte"].map(value => ({ value, label: value }))} /></Field>
               </div>
+              <Field label="Gamme"><SelectField value={r?.type || "Parfum"} onChange={v => rs({ type: v })} options={["Parfum", "Huile de parfum"].map(value => ({ value, label: value }))} /></Field>
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field label="Prix de vente TTC"><Input type="number" step="0.01" value={r?.price ?? ""} onChange={e => rs({ price: toNum(e.target.value) })} /></Field>
                 <Field label="Prix barré TTC"><Input type="number" step="0.01" value={r?.compareAt ?? ""} onChange={e => rs({ compareAt: toNum(e.target.value) })} /></Field>
@@ -191,7 +192,7 @@ export function ProductEditPage({ id }: { id: string }) {
                 <Field label="Ordre d'affichage"><Input type="number" value={r?.order ?? ""} onChange={e => rs({ order: e.target.value === "" ? undefined : +e.target.value })} /></Field>
               </div>
               <div className="flex items-center gap-2"><Switch id="rsf" checked={!!r?.featured} onCheckedChange={v => rs({ featured: v })} /><Label htmlFor="rsf">Mettre en avant sur l'accueil Risha</Label></div>
-              <p className="text-xs text-muted-foreground">La description générale ci-dessus est affichée sur la fiche du parfum. Les photos des notes olfactives restent celles importées de l'ancienne boutique.</p>
+              <p className="text-xs text-muted-foreground">La description générale ci-dessus est affichée sur la fiche du parfum. Les photos des notes olfactives et le fond de la fiche restent ceux importés de l'ancienne boutique.</p>
             </CardContent>}
           </Card>
         </div>
