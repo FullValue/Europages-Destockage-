@@ -1,0 +1,178 @@
+[
+ {
+  "handle": "labradorite",
+  "stone": "Labradorite",
+  "gender": "Homme",
+  "collection": "La Merveille",
+  "price": 250.0,
+  "size": "50 ml",
+  "intro": "Une composition sombre et magnétique où les agrumes épicés se fondent dans des bois profonds et une chaleur ambrée.",
+  "notes": {
+   "top": "bergamote, baies de genièvre, poivre résineux",
+   "heart": "patchouli, clou de girofle, épices chaudes",
+   "base": "bois de cèdre, muscs ambrés, vanille, coumarine"
+  },
+  "image": "risha/assets/produits/labradorite.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "chrosite",
+  "stone": "Chrosite",
+  "gender": "Homme",
+  "collection": "La Merveille",
+  "price": 250.0,
+  "size": "50 ml",
+  "intro": "Un boisé floral vibrant, ouvert par l’éclat de l’orange et traversé par une rose épicée sur un sillage doux et structuré.",
+  "notes": {
+   "top": "orange amère, pin, baies de genièvre",
+   "heart": "rose, muguet, cannelle, géranium",
+   "base": "cèdre de Virginie, vanille, baumes, muscs boisés"
+  },
+  "image": "risha/assets/produits/chrosite.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "brown-amber",
+  "stone": "Brown Amber",
+  "gender": "Homme",
+  "collection": "La Merveille",
+  "price": 250.0,
+  "size": "50 ml",
+  "intro": "Une lumière hespéridée glisse vers un cœur floral aromatique avant de se poser sur un ambre musqué, doux et enveloppant.",
+  "notes": {
+   "top": "bergamote, citron, zestes d’agrumes",
+   "heart": "géranium, fleurs fraîches, épices douces",
+   "base": "ambre, muscs, bois ambrés, lactones veloutées"
+  },
+  "image": "risha/assets/produits/brown-amber.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "thulite",
+  "stone": "Thulite",
+  "gender": "Homme",
+  "collection": "La Merveille",
+  "price": 250.0,
+  "size": "50 ml",
+  "intro": "Un parfum boisé rosé au caractère affirmé : la fraîcheur de la bergamote rencontre des épices sensuelles et un fond terreux, chaud et élégant.",
+  "notes": {
+   "top": "bergamote, géranium, baies de genièvre",
+   "heart": "rose, cannelle, clou de girofle, patchouli",
+   "base": "cèdre de l’Atlas, cèdre de Virginie, vanille, muscs"
+  },
+  "image": "risha/assets/produits/thulite.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "goldstone",
+  "stone": "Goldstone",
+  "gender": "Homme",
+  "collection": "La Merveille",
+  "price": 250.0,
+  "size": "50 ml",
+  "intro": "Une signature lumineuse et raffinée, où la bergamote et la fleur d’oranger révèlent un bouquet blanc posé sur des bois vanillés.",
+  "notes": {
+   "top": "bergamote, agrumes, fleur d’oranger",
+   "heart": "jasmin, notes florales, épices fraîches",
+   "base": "cèdre de Virginie, vanille, coumarine, muscs boisés"
+  },
+  "image": "risha/assets/produits/goldstone.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "goldonite",
+  "stone": "Goldonite",
+  "gender": "Homme",
+  "collection": "La Merveille",
+  "price": 250.0,
+  "size": "50 ml",
+  "intro": "Un éclat doré de bergamote et de néroli s’épanouit en jasmin, puis s’attarde dans un sillage boisé, vanillé et délicatement épicé.",
+  "notes": {
+   "top": "bergamote, néroli, agrumes pétillants",
+   "heart": "jasmin, fleur d’oranger, accents aromatiques",
+   "base": "cèdre, vanille, fève tonka, muscs ambrés"
+  },
+  "image": "risha/assets/produits/goldonite.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "tiger-oud-rouge",
+  "stone": "Tiger Eye Rouge",
+  "gender": "Femme",
+  "collection": "La Merveille",
+  "price": 160.0,
+  "size": "50 ml",
+  "intro": "Une fraîcheur citronnée et fusante ouvre un accord oud épicé, enveloppé de muscs sensuels et d’une douceur vanillée.",
+  "notes": {
+   "top": "citron, eucalyptus, baies aromatiques",
+   "heart": "accord oud, cannelle, rose épicée",
+   "base": "cèdre de Virginie, muscs ambrés, vanille, coumarine"
+  },
+  "image": "risha/assets/produits/tiger-oud-rouge.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "howlite-musk",
+  "stone": "Howlite Musk",
+  "gender": "Femme",
+  "collection": "La Merveille",
+  "price": 160.0,
+  "size": "50 ml",
+  "intro": "Un musc blanc lumineux, adouci par des fleurs poudrées et une vanille délicate, avec une ouverture d’orange fraîche.",
+  "notes": {
+   "top": "orange, agrumes doux, notes fraîches",
+   "heart": "muguet, rose, violette poudrée",
+   "base": "muscs blancs, vanille, bois ambrés"
+  },
+  "image": "risha/assets/produits/howlite-musk.jpg",
+  "stock": 2273
+ },
+ {
+  "handle": "jade-safran",
+  "stone": "Jade Safran",
+  "gender": "Femme",
+  "collection": "La Merveille",
+  "price": 160.0,
+  "size": "50 ml",
+  "intro": "Un oriental floral aux épices précieuses : un accord safrané rencontre l’ylang-ylang et la lavande sur un fond crémeux de santal.",
+  "notes": {
+   "top": "accord safrané, lavande, cannelle",
+   "heart": "ylang-ylang, fleurs blanches, violette",
+   "base": "santal, cèdre, muscs, coumarine"
+  },
+  "image": "risha/assets/produits/jade-safran.jpg",
+  "stock": 2272
+ },
+ {
+  "handle": "macylic-sandal-wood",
+  "stone": "Macylic Sandal Wood",
+  "gender": "Femme",
+  "collection": "La Merveille",
+  "price": 160.0,
+  "size": "50 ml",
+  "intro": "Une composition boisée crémeuse, fraîche en ouverture puis profondément enveloppante, dominée par le santal et le patchouli.",
+  "notes": {
+   "top": "notes aromatiques, camphre doux, baies résineuses",
+   "heart": "violette, patchouli, cèdre de l’Atlas",
+   "base": "bois de santal, cèdre de Virginie, vanille, muscs boisés"
+  },
+  "image": "risha/assets/produits/macylic-sandal-wood.jpg",
+  "stock": 2272
+ },
+ {
+  "handle": "pink-quartz",
+  "stone": "Pink Quartz",
+  "gender": "Femme",
+  "collection": "La Merveille",
+  "price": 160.0,
+  "size": "50 ml",
+  "intro": "Un boisé balsamique tendre et texturé, où les accents aromatiques se mêlent aux épices florales avant un sillage de santal et de muscs.",
+  "notes": {
+   "top": "notes aromatiques, pin, fraîcheur mentholée",
+   "heart": "baume du Pérou, cannelle, œillet épicé",
+   "base": "santal, muscs, baumes, bois ambrés"
+  },
+  "image": "risha/assets/produits/pink-quartz.jpg",
+  "stock": 2272
+ }
+]

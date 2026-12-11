@@ -29,7 +29,7 @@ export function MessagesPage() {
   })
   return (
     <>
-      <PageHeader title="Messages" description="Formulaires de contact et propositions de stock des deux sites" />
+      <PageHeader title="Messages" description="Formulaires de contact et propositions de stock des trois sites" />
       <Tabs value={f} onValueChange={setF} className="mb-4"><TabsList><TabsTrigger value="all">Tous</TabsTrigger><TabsTrigger value="new">Non traités</TabsTrigger><TabsTrigger value="sell">Propositions de stock</TabsTrigger></TabsList></Tabs>
       <div className="grid gap-4">
         {rows.map(m => (

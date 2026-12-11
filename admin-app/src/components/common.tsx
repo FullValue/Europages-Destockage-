@@ -7,11 +7,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton"
 import { TableCell, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
-import { num, lowOf, type Tone } from "@/lib/format"
+import { num, lowOf, SITE_LABEL, SITE_TONE, type Tone } from "@/lib/format"
 import { useApp } from "@/lib/app-context"
 import type { Product, Site } from "@/lib/types"
 
-const DOT: Record<Tone, string> = { warn: "bg-amber-500", info: "bg-blue-500", ok: "bg-emerald-500", bad: "bg-red-500", mute: "bg-muted-foreground/50", ds: "bg-ds", mk: "bg-mk" }
+const DOT: Record<Tone, string> = { warn: "bg-amber-500", info: "bg-blue-500", ok: "bg-emerald-500", bad: "bg-red-500", mute: "bg-muted-foreground/50", ds: "bg-ds", mk: "bg-mk", rs: "bg-rs" }
 
 export const Status = ({ tone, children }: { tone: Tone; children: ReactNode }) => (
   <Badge variant="outline" className="gap-1.5 font-medium">
@@ -19,7 +19,7 @@ export const Status = ({ tone, children }: { tone: Tone; children: ReactNode }) 
   </Badge>
 )
 export const StatusOf = ({ map, value }: { map: Record<string, [string, Tone]>; value: string }) => <Status tone={map[value]?.[1] || "mute"}>{map[value]?.[0] || value}</Status>
-export const SiteBadge = ({ site }: { site: Site }) => <Status tone={site === "destock" ? "ds" : "mk"}>{site === "destock" ? "Destock" : "Market"}</Status>
+export const SiteBadge = ({ site }: { site: Site }) => <Status tone={SITE_TONE[site] || "mute"}>{SITE_LABEL[site] || site}</Status>
 export function StockBadge({ p }: { p: Product }) {
   const { settings } = useApp()
   if (p.stock <= 0) return <Status tone="bad">Rupture</Status>

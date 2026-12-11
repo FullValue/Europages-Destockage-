@@ -12,7 +12,7 @@ p.k{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color
 p.k:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,133,70,.25)}
 h1{font-size:clamp(44px,8vw,96px);font-weight:700;letter-spacing:-.045em;line-height:.98;margin:0 0 48px;text-wrap:balance}
 h1 span{color:var(--muted)}
-.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 a{display:flex;flex-direction:column;min-height:240px;text-decoration:none;color:inherit;background:var(--soft);border-radius:24px;padding:28px;transition:transform .7s var(--ease),background .4s,color .4s}
 a:hover{transform:translateY(-6px)}
 a:active{transform:scale(.98)}
@@ -22,6 +22,9 @@ a.d span{color:rgba(255,255,255,.6)}
 a.m{background:var(--mgreen);color:#fff}a.m span{color:rgba(255,255,255,.66)}a.m small{color:var(--green)}
 a.m:hover{background:var(--green);color:var(--green-ink)}
 a.m:hover span,a.m:hover small{color:var(--green-ink)}
+a.r{background:#16382b;color:#f4ede2}a.r:hover{background:#0f2a20}a.r span{color:rgba(244,237,226,.66)}a.r small{color:#d29a6f}
+@font-face{font-family:"Blackseas";src:url(/risha/assets/fonts/BlackseasFree.woff2) format("woff2");font-display:swap}
+a .rw{font-family:"Blackseas",Georgia,serif;font-size:46px;line-height:.8;color:#d29a6f;margin-bottom:18px;letter-spacing:-.03em}
 a img{height:34px;width:auto;margin-bottom:18px;align-self:flex-start}a .mh{display:none}a.m:hover .mi{display:none}a.m:hover .mh{display:block}
 a small{font-size:13px;font-weight:500;color:var(--muted)}
 a.d small{color:var(--orange)}
@@ -30,15 +33,16 @@ a span{color:var(--muted);font-size:14px;line-height:1.5;transition:color .4s}
 a em{font-style:normal;align-self:flex-end;width:36px;height:36px;border-radius:50%;background:rgba(127,127,127,.16);display:grid;place-items:center;margin-top:-22px;transition:transform .7s var(--ease)}
 a:hover em{transform:rotate(-45deg)}
 main>*{animation:up .9s var(--ease) both}
-.g a:nth-child(1){animation:up .9s .08s var(--ease) both}.g a:nth-child(2){animation:up .9s .16s var(--ease) both}.g a:nth-child(3){animation:up .9s .24s var(--ease) both}
+.g a:nth-child(1){animation:up .9s .08s var(--ease) both}.g a:nth-child(2){animation:up .9s .16s var(--ease) both}.g a:nth-child(3){animation:up .9s .24s var(--ease) both}.g a:nth-child(4){animation:up .9s .32s var(--ease) both}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
 @media(max-width:860px){.g{grid-template-columns:1fr}a{min-height:180px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <p class="k">Compack</p>
-<h1>Deux sites. <span>Un seul stock.</span></h1>
+<h1>Trois sites. <span>Un seul stock.</span></h1>
 <div class="g">
 <a class="d" href="/destock/"><img src="/assets/brand/logo-destock-blanc.png" alt="" width="561" height="132"><small>Professionnels</small><em aria-hidden="true">→</em><b>Compack Destock</b><span>Vente en gros : lots, surstocks et demandes de devis.</span></a>
 <a class="m" href="/market/"><img class="mi" src="/assets/brand/logo-market-blanc.png" alt="" width="561" height="132"><img class="mh" src="/assets/brand/logo-market.png" alt="" width="561" height="132"><small>Particuliers</small><em aria-hidden="true">→</em><b>Compack Market</b><span>Boutique détail : panier, commande et suivi.</span></a>
-<a href="/admin/"><small>Équipe</small><em aria-hidden="true">→</em><b>Back-office</b><span>Stock, commandes, devis, clients et messages des deux sites.</span></a>
+<a class="r" href="/risha/"><div class="rw" aria-hidden="true">Risha</div><small>Maison de parfum</small><em aria-hidden="true">→</em><b>Risha</b><span>Collection La Merveille : onze parfums, panier et paiement.</span></a>
+<a href="/admin/"><small>Équipe</small><em aria-hidden="true">→</em><b>Back-office</b><span>Stock, commandes, devis, clients et messages des trois sites.</span></a>
 </div></main></body></html>

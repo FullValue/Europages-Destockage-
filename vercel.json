@@ -4,7 +4,7 @@
   "outputDirectory": "public",
   "regions": ["fra1"],
   "functions": {
-    "api/handler.js": { "includeFiles": "data/seed-lots.js", "maxDuration": 30 }
+    "api/handler.js": { "includeFiles": "data/{seed-lots.js,seed-risha.json}", "maxDuration": 30 }
   },
   "redirects": [
     { "source": "/destock", "destination": "/destock/", "permanent": false },

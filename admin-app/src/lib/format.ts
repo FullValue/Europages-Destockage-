@@ -12,7 +12,9 @@ export const dateTime = (d?: string) => (d ? new Date(d).toLocaleString("fr-FR",
 export const imgUrl = (p: string) => (/^https?:\/\//.test(p) ? p : "/" + p.replace(/^\//, ""))
 export const lowOf = (p: Product, s: Settings | null) => p.alertThreshold ?? s?.lowStockDefault ?? 10
 
-export type Tone = "warn" | "info" | "ok" | "bad" | "mute" | "ds" | "mk"
+export type Tone = "warn" | "info" | "ok" | "bad" | "mute" | "ds" | "mk" | "rs"
+export const SITE_LABEL: Record<string, string> = { destock: "Destock", market: "Market", risha: "Risha" }
+export const SITE_TONE: Record<string, Tone> = { destock: "ds", market: "mk", risha: "rs" }
 export const ORDER_ST: Record<string, [string, Tone]> = {
   en_attente: ["En attente", "warn"], confirmee: ["Confirmée", "info"], preparation: ["En préparation", "info"],
   expediee: ["Expédiée", "mk"], livree: ["Livrée", "ok"], annulee: ["Annulée", "bad"],

@@ -1,4 +1,4 @@
-export type Site = "destock" | "market"
+export type Site = "destock" | "market" | "risha"
 
 export interface Product {
   id: string; sku: string; name: string; cat: string; sub: string; desc: string; cond: string; unitLabel: string
@@ -6,6 +6,10 @@ export interface Product {
   location?: string; createdAt: string
   destock: { active: boolean; ref?: string; title?: string; lotQty?: number | null; lotPrice?: number | null; status?: string; tag?: string; note?: string }
   market: { active: boolean; title?: string; price?: number | null; compareAt?: number | null; featured?: boolean }
+  risha?: {
+    active: boolean; handle?: string; title?: string; price?: number | null; compareAt?: number | null; size?: string; gender?: string; collection?: string
+    notes?: { top?: string; heart?: string; base?: string }; noteImages?: { top?: string; heart?: string; base?: string }; featured?: boolean; order?: number
+  }
 }
 export interface HistoryEntry { at: string; status: string; by: string }
 export interface RequestItem { productId: string; ref: string; name: string; lots: number; lotQty: number; lotPrice: number | null }
@@ -36,11 +40,12 @@ export interface Movement { id: string; productId: string; sku: string; name: st
 export interface Stats {
   revenue30: Record<Site, number>; ordersToProcess: number; newRequests: number; openRequests: number; newMessages: number
   lowStock: number; stockValue: number; stockUnits: number; customers: { pro: number; particulier: number }
-  series: { d: string; destock: number; market: number }[]; top: { id: string; units: number; name: string }[]
+  series: { d: string; destock: number; market: number; risha: number }[]; top: { id: string; units: number; name: string }[]
 }
 export interface Settings {
   shippingFee: number; freeShippingFrom: number; vatRate: number; lowStockDefault: number
+  risha: { shippingFee: number; freeShippingFrom: number }; rishaDomain?: string
   company: { name?: string; email?: string; phone?: string; address?: string; siret?: string; iban?: string; bic?: string }
-  categories: Record<string, { name: string; icon: string; destock?: boolean; market?: boolean }>
+  categories: Record<string, { name: string; icon: string; destock?: boolean; market?: boolean; risha?: boolean }>
 }
-export interface Category { key: string; name: string; icon: string; destock: boolean; market: boolean; products: number }
+export interface Category { key: string; name: string; icon: string; destock: boolean; market: boolean; risha?: boolean; products: number }

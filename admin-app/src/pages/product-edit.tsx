@@ -22,6 +22,7 @@ const BLANK: Omit<Product, "id" | "createdAt"> = {
 }
 type Form = Omit<Product, "id" | "createdAt"> & { id?: string; createdAt?: string }
 const toNum = (v: string) => (v === "" ? null : +v)
+const slugify = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60)
 /** Réduit la photo (1600 px max, JPEG) : l'envoi reste sous la limite de 4,5 Mo des fonctions Vercel. */
 async function toJpeg(file: File, max = 1600): Promise<string> {
   const bmp = await createImageBitmap(file)
@@ -55,6 +56,9 @@ export function ProductEditPage({ id }: { id: string }) {
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF({ ...f, [k]: v })
   const ds = (patch: Partial<Product["destock"]>) => setF({ ...f, destock: { ...f.destock, ...patch } })
   const mk = (patch: Partial<Product["market"]>) => setF({ ...f, market: { ...f.market, ...patch } })
+  const rs = (patch: Partial<NonNullable<Product["risha"]>>) => setF({ ...f, risha: { active: false, ...f.risha, ...patch } })
+  const rsNotes = (k: "top" | "heart" | "base", v: string) => rs({ notes: { ...f.risha?.notes, [k]: v } })
+  const r = f.risha
   const d = f.destock, m = f.market
   const unitDs = d.lotQty && d.lotPrice ? d.lotPrice / d.lotQty : null
   const margin = f.cost != null && m.price ? m.price / (1 + (settings?.vatRate ?? 0.2)) - f.cost : null
@@ -62,8 +66,9 @@ export function ProductEditPage({ id }: { id: string }) {
   const save = () => run(async () => {
     if (!f.name.trim() || !f.sku.trim()) throw new Error("Le nom et le SKU sont obligatoires")
     if (m.active && !(Number(m.price) > 0)) throw new Error("Indiquez un prix TTC pour mettre le produit en ligne sur Market")
+    if (r?.active && !(Number(r.price) > 0)) throw new Error("Indiquez un prix TTC pour mettre le parfum en ligne sur Risha")
     if (d.active && d.status === "disponible" && !(Number(d.lotPrice) > 0)) throw new Error("Indiquez un prix de lot, ou le statut « Prix sur demande », pour Destock")
-    const body = { name: f.name.trim(), sku: f.sku.trim(), cat: f.cat || cats[0]?.value, sub: f.sub, cond: f.cond, unitLabel: f.unitLabel || "pièce", location: f.location, desc: f.desc, cost: f.cost, publicValue: f.publicValue, alertThreshold: f.alertThreshold, images: f.images, destock: { ...d, ref: d.ref || f.sku.trim() }, market: m }
+    const body = { name: f.name.trim(), sku: f.sku.trim(), cat: f.cat || cats[0]?.value, sub: f.sub, cond: f.cond, unitLabel: f.unitLabel || "pièce", location: f.location, desc: f.desc, cost: f.cost, publicValue: f.publicValue, alertThreshold: f.alertThreshold, images: f.images, destock: { ...d, ref: d.ref || f.sku.trim() }, market: m, ...(r ? { risha: { ...r, handle: r.handle || slugify(r.title || f.name) } } : {}) }
     if (isNew) { const r = await api<Product>("products", "POST", { ...body, initialStock: +initialStock || 0 }); toast.success("Produit créé"); refresh(); go("produits/" + r.id) }
     else { await api("products/" + id, "PATCH", body); toast.success("Produit enregistré"); refresh(); reload() }
   })
@@ -72,7 +77,7 @@ export function ProductEditPage({ id }: { id: string }) {
     await api(`products/${id}/stock`, "POST", { delta: n, reason }); setDelta(""); toast.success("Stock mis à jour"); refresh(); reload()
   })
   const del = () => run(async () => {
-    if (!await confirm({ title: "Supprimer ce produit ?", description: "Il disparaîtra des deux sites. Cette action est définitive.", action: "Supprimer", destructive: true })) return
+    if (!await confirm({ title: "Supprimer ce produit ?", description: "Il disparaîtra de tous les sites. Cette action est définitive.", action: "Supprimer", destructive: true })) return
     await api("products/" + id, "DELETE"); toast.success("Produit supprimé"); refresh(); go("produits")
   })
   const upload = (files: FileList | null) => run(async () => {
@@ -91,6 +96,7 @@ export function ProductEditPage({ id }: { id: string }) {
         <Button variant="outline" asChild><a href="#/produits"><ArrowLeft /> Retour</a></Button>
         {!isNew && data.p.destock.active && <Button variant="outline" asChild><a target="_blank" rel="noreferrer" href={"/destock/lot.html?ref=" + encodeURIComponent(data.p.destock.ref || f.sku)}>Destock <ExternalLink /></a></Button>}
         {!isNew && data.p.market.active && <Button variant="outline" asChild><a target="_blank" rel="noreferrer" href={"/market/produit.html?id=" + id}>Market <ExternalLink /></a></Button>}
+        {!isNew && data.p.risha?.active && <Button variant="outline" asChild><a target="_blank" rel="noreferrer" href={"/risha/parfum.html?h=" + encodeURIComponent(data.p.risha.handle || id)}>Risha <ExternalLink /></a></Button>}
         {!isNew && <Button variant="destructive" onClick={del}><Trash2 /> Supprimer</Button>}
         <Button onClick={save}>Enregistrer</Button>
       </>} />
@@ -162,6 +168,31 @@ export function ProductEditPage({ id }: { id: string }) {
               </div>
               <div className="flex items-center gap-2"><Switch id="mkf" checked={!!m.featured} onCheckedChange={v => mk({ featured: v })} /><Label htmlFor="mkf">Mettre en avant sur l'accueil</Label></div>
             </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><CardTitle>Risha</CardTitle><CardDescription>Maison de parfum, vente au détail, prix TTC</CardDescription>
+              <CardAction><div className="flex items-center gap-2"><Switch id="rsa" checked={!!r?.active} onCheckedChange={v => rs({ active: v })} /><Label htmlFor="rsa">En ligne</Label></div></CardAction></CardHeader>
+            {(r?.active || r?.title) && <CardContent className="grid gap-4">
+              <div className="grid gap-4 sm:grid-cols-3">
+                <Field label="Nom du parfum"><Input placeholder="Ex. Labradorite" value={r?.title || ""} onChange={e => rs({ title: e.target.value })} /></Field>
+                <Field label="Collection"><Input placeholder="La Merveille" value={r?.collection || ""} onChange={e => rs({ collection: e.target.value })} /></Field>
+                <Field label="Genre"><SelectField value={r?.gender || "Homme"} onChange={v => rs({ gender: v })} options={["Homme", "Femme", "Mixte"].map(value => ({ value, label: value }))} /></Field>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <Field label="Prix de vente TTC"><Input type="number" step="0.01" value={r?.price ?? ""} onChange={e => rs({ price: toNum(e.target.value) })} /></Field>
+                <Field label="Prix barré TTC"><Input type="number" step="0.01" value={r?.compareAt ?? ""} onChange={e => rs({ compareAt: toNum(e.target.value) })} /></Field>
+                <Field label="Contenance"><Input placeholder="50 ml" value={r?.size || ""} onChange={e => rs({ size: e.target.value })} /></Field>
+              </div>
+              <Field label="Notes de tête"><Input value={r?.notes?.top || ""} onChange={e => rsNotes("top", e.target.value)} /></Field>
+              <Field label="Notes de cœur"><Input value={r?.notes?.heart || ""} onChange={e => rsNotes("heart", e.target.value)} /></Field>
+              <Field label="Notes de fond"><Input value={r?.notes?.base || ""} onChange={e => rsNotes("base", e.target.value)} /></Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Adresse de la page (identifiant)"><Input placeholder={slugify(r?.title || f.name)} value={r?.handle || ""} onChange={e => rs({ handle: slugify(e.target.value) })} /></Field>
+                <Field label="Ordre d'affichage"><Input type="number" value={r?.order ?? ""} onChange={e => rs({ order: e.target.value === "" ? undefined : +e.target.value })} /></Field>
+              </div>
+              <div className="flex items-center gap-2"><Switch id="rsf" checked={!!r?.featured} onCheckedChange={v => rs({ featured: v })} /><Label htmlFor="rsf">Mettre en avant sur l'accueil Risha</Label></div>
+              <p className="text-xs text-muted-foreground">La description générale ci-dessus est affichée sur la fiche du parfum. Les photos des notes olfactives restent celles importées de l'ancienne boutique.</p>
+            </CardContent>}
           </Card>
         </div>
         <div className="grid gap-4 xl:sticky xl:top-20">

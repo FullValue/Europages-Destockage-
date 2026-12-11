@@ -26,7 +26,7 @@ export function SettingsPage() {
   if (error) return <ErrorBox message={error} />
   if (!s) return <Loading />
   const save = () => run(async () => {
-    await api("settings", "PATCH", { shippingFee: s.shippingFee, freeShippingFrom: s.freeShippingFrom, vatRate: s.vatRate, lowStockDefault: s.lowStockDefault, company: s.company })
+    await api("settings", "PATCH", { shippingFee: s.shippingFee, freeShippingFrom: s.freeShippingFrom, vatRate: s.vatRate, lowStockDefault: s.lowStockDefault, company: s.company, risha: s.risha })
     toast.success("Paramètres enregistrés"); refresh()
   })
   const changePw = () => run(async () => { await api("settings", "PATCH", { newPassword: pw }); setPw(""); toast.success("Mot de passe modifié") })
@@ -42,9 +42,11 @@ export function SettingsPage() {
           <CardHeader><CardTitle>Boutique et société</CardTitle></CardHeader>
           <CardContent className="grid gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Frais de livraison TTC"><Input type="number" step="0.01" value={s.shippingFee} onChange={e => setS({ ...s, shippingFee: +e.target.value })} /></Field>
-              <Field label="Livraison offerte dès (TTC)"><Input type="number" step="0.01" value={s.freeShippingFrom} onChange={e => setS({ ...s, freeShippingFrom: +e.target.value })} /></Field>
+              <Field label="Market : frais de livraison TTC"><Input type="number" step="0.01" value={s.shippingFee} onChange={e => setS({ ...s, shippingFee: +e.target.value })} /></Field>
+              <Field label="Market : livraison offerte dès (TTC)"><Input type="number" step="0.01" value={s.freeShippingFrom} onChange={e => setS({ ...s, freeShippingFrom: +e.target.value })} /></Field>
               <Field label="Taux de TVA"><SelectField value={String(s.vatRate)} onChange={v => setS({ ...s, vatRate: +v })} options={[{ value: "0.2", label: "20 %" }, { value: "0.1", label: "10 %" }, { value: "0.055", label: "5,5 %" }]} /></Field>
+              <Field label="Risha : frais de livraison TTC"><Input type="number" step="0.01" value={s.risha?.shippingFee ?? 0} onChange={e => setS({ ...s, risha: { ...s.risha, shippingFee: +e.target.value } })} /></Field>
+              <Field label="Risha : livraison offerte dès (TTC)"><Input type="number" step="0.01" value={s.risha?.freeShippingFrom ?? 0} onChange={e => setS({ ...s, risha: { ...s.risha, freeShippingFrom: +e.target.value } })} /></Field>
               <Field label="Seuil d'alerte stock par défaut"><Input type="number" value={s.lowStockDefault} onChange={e => setS({ ...s, lowStockDefault: +e.target.value })} /></Field>
             </div>
             <Separator />

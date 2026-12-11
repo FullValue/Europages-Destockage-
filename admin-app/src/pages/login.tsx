@@ -20,7 +20,7 @@ export function LoginPage({ onLogin }: { onLogin: () => void }) {
   return (
     <div className="flex min-h-svh items-center justify-center bg-muted p-6">
       <Card className="w-full max-w-sm">
-        <CardHeader><CardTitle className="text-xl">Compack</CardTitle><CardDescription>Back-office Destock et Market</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="text-xl">Compack</CardTitle><CardDescription>Back-office Destock, Market et Risha</CardDescription></CardHeader>
         <CardContent>
           <form onSubmit={submit} className="grid gap-4">
             {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}

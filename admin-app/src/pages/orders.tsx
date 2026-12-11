@@ -35,13 +35,13 @@ export function OrdersPage() {
   const total = rows.filter(o => o.status !== "annulee").reduce((s, o) => s + o.totalHT, 0)
   return (
     <>
-      <PageHeader title="Commandes" description="Gros (Destock) et détail (Market)" actions={<>
+      <PageHeader title="Commandes" description="Gros (Destock), détail (Market) et parfums (Risha)" actions={<>
         {ps?.qonto && <Button variant="outline" onClick={syncQonto}><Landmark /> Rapprocher les virements Qonto</Button>}
         <Button variant="outline" asChild><a href="/api/admin/export/orders.csv"><Download /> Exporter</a></Button>
         <Button asChild><a href="#/commandes/nouvelle"><Plus /> Saisir une commande</a></Button>
       </>} />
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Tabs value={site} onValueChange={setSite}><TabsList><TabsTrigger value="all">Toutes</TabsTrigger><TabsTrigger value="destock">Destock</TabsTrigger><TabsTrigger value="market">Market</TabsTrigger></TabsList></Tabs>
+        <Tabs value={site} onValueChange={setSite}><TabsList><TabsTrigger value="all">Toutes</TabsTrigger><TabsTrigger value="destock">Destock</TabsTrigger><TabsTrigger value="market">Market</TabsTrigger><TabsTrigger value="risha">Risha</TabsTrigger></TabsList></Tabs>
         <SelectField className="sm:w-48" value={st} onChange={setSt} options={[{ value: "all", label: "Tous statuts" }, { value: "todo", label: "À traiter" }, ...opts(ORDER_ST)]} />
         <div className="relative w-full sm:w-64"><Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" /><Input className="pl-8" placeholder="N°, client, e-mail…" value={q} onChange={e => setQ(e.target.value)} /></div>
       </div>

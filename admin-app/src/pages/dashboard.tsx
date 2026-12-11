@@ -11,7 +11,7 @@ import { useApp } from "@/lib/app-context"
 import { eur, lowOf, num, ORDER_ST, REQ_ST } from "@/lib/format"
 import type { Order, Product, QuoteRequest, Stats } from "@/lib/types"
 
-const chart = { destock: { label: "Destock (gros)", color: "var(--color-ds)" }, market: { label: "Market (détail)", color: "var(--color-mk)" } } satisfies ChartConfig
+const chart = { destock: { label: "Destock (gros)", color: "var(--color-ds)" }, market: { label: "Market (détail)", color: "var(--color-mk)" }, risha: { label: "Risha (parfums)", color: "var(--color-rs)" } } satisfies ChartConfig
 
 export function DashboardPage() {
   const { settings, refresh } = useApp()
@@ -20,7 +20,7 @@ export function DashboardPage() {
   if (error) return <ErrorBox message={error} />
   if (!data) return <Loading />
   const [st, orders, reqs, prods] = data
-  const low = prods.filter(p => (p.destock.active || p.market.active) && p.stock <= lowOf(p, settings)).sort((a, b) => a.stock - b.stock).slice(0, 6)
+  const low = prods.filter(p => (p.destock.active || p.market.active || p.risha?.active) && p.stock <= lowOf(p, settings)).sort((a, b) => a.stock - b.stock).slice(0, 6)
   const todoReq = reqs.filter(r => ["nouvelle", "en_cours"].includes(r.status)).slice(0, 6)
   const todoOrd = orders.filter(o => ["en_attente", "confirmee", "preparation"].includes(o.status)).slice(0, 6)
   const Row = ({ href, label, right }: { href: string; label: string; right: React.ReactNode }) => (
@@ -30,16 +30,18 @@ export function DashboardPage() {
   const kpis = [
     ["CA Destock · 30 jours", eur(st.revenue30.destock), "HT, hors annulées"],
     ["CA Market · 30 jours", eur(st.revenue30.market), "HT, hors annulées"],
+    ["CA Risha · 30 jours", eur(st.revenue30.risha || 0), "HT, hors annulées"],
     ["À traiter", `${st.ordersToProcess} commandes`, `${st.newRequests} nouvelles demandes · ${st.newMessages} messages`],
     ["Stock", `${num(st.stockUnits)} unités`, `Valeur estimée ${eur(st.stockValue)} · ${st.lowStock} alertes`],
   ]
   return (
     <>
-      <PageHeader title="Tableau de bord" description="Vue d'ensemble des deux sites" actions={<>
+      <PageHeader title="Tableau de bord" description="Vue d'ensemble des trois sites" actions={<>
         <Button variant="outline" asChild><a href="/destock/" target="_blank" rel="noreferrer">Destock <ExternalLink /></a></Button>
         <Button variant="outline" asChild><a href="/market/" target="_blank" rel="noreferrer">Market <ExternalLink /></a></Button>
+        <Button variant="outline" asChild><a href="/risha/" target="_blank" rel="noreferrer">Risha <ExternalLink /></a></Button>
       </>} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {kpis.map(([t, v, d]) => (
           <Card key={t}><CardHeader><CardDescription>{t}</CardDescription><CardTitle className="text-2xl tabular-nums">{v}</CardTitle><CardDescription className="text-xs">{d}</CardDescription></CardHeader></Card>
         ))}
@@ -56,7 +58,8 @@ export function DashboardPage() {
                 <ChartTooltip content={<ChartTooltipContent labelFormatter={(_, p) => new Date(p[0]?.payload.d).toLocaleDateString("fr-FR")} />} />
                 <ChartLegend content={<ChartLegendContent />} />
                 <Bar dataKey="destock" stackId="a" fill="var(--color-destock)" />
-                <Bar dataKey="market" stackId="a" fill="var(--color-market)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="market" stackId="a" fill="var(--color-market)" />
+                <Bar dataKey="risha" stackId="a" fill="var(--color-risha)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ChartContainer>
           </CardContent>

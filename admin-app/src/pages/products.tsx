@@ -24,9 +24,9 @@ export function ProductsPage({ initialFilter }: { initialFilter: string }) {
   const rows = useMemo(() => {
     const t = q.toLowerCase()
     return (list || []).filter(p =>
-      (!t || [p.name, p.sku, p.destock.ref, p.market.title].join(" ").toLowerCase().includes(t)) &&
+      (!t || [p.name, p.sku, p.destock.ref, p.market.title, p.risha?.title].join(" ").toLowerCase().includes(t)) &&
       (cat === "all" || p.cat === cat) &&
-      (ch === "all" || (ch === "destock" ? p.destock.active : ch === "market" ? p.market.active : ch === "both" ? p.destock.active && p.market.active : !p.destock.active && !p.market.active)) &&
+      (ch === "all" || (ch === "destock" ? p.destock.active : ch === "market" ? p.market.active : ch === "risha" ? !!p.risha?.active : ch === "both" ? p.destock.active && p.market.active : !p.destock.active && !p.market.active && !p.risha?.active)) &&
       (f === "all" || (f === "out" ? p.stock <= 0 : p.stock <= lowOf(p, settings)))
     ).sort(sort === "stock" ? (a, b) => a.stock - b.stock : sort === "name" ? (a, b) => a.name.localeCompare(b.name) : (a, b) => b.createdAt.localeCompare(a.createdAt))
   }, [list, q, cat, ch, f, sort, settings])
@@ -34,20 +34,20 @@ export function ProductsPage({ initialFilter }: { initialFilter: string }) {
   if (!list) return <Loading />
   return (
     <>
-      <PageHeader title="Produits & stock" description={`${list.length} produits · catalogue commun aux deux sites`} actions={<>
+      <PageHeader title="Produits & stock" description={`${list.length} produits · catalogue commun aux trois sites`} actions={<>
         <Button variant="outline" asChild><a href="/api/admin/export/products.csv"><Download /> Exporter</a></Button>
         <Button asChild><a href="#/produits/nouveau"><Plus /> Nouveau produit</a></Button>
       </>} />
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-72"><Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" /><Input className="pl-8" placeholder="Nom, SKU, référence…" value={q} onChange={e => setQ(e.target.value)} /></div>
         <SelectField className="sm:w-52" value={cat} onChange={setCat} options={[{ value: "all", label: "Toutes catégories" }, ...Object.entries(cats).map(([value, c]) => ({ value, label: c.name }))]} />
-        <SelectField className="sm:w-48" value={ch} onChange={setCh} options={[{ value: "all", label: "Tous canaux" }, { value: "destock", label: "En ligne sur Destock" }, { value: "market", label: "En ligne sur Market" }, { value: "both", label: "Sur les deux" }, { value: "none", label: "Hors ligne" }]} />
+        <SelectField className="sm:w-48" value={ch} onChange={setCh} options={[{ value: "all", label: "Tous canaux" }, { value: "destock", label: "En ligne sur Destock" }, { value: "market", label: "En ligne sur Market" }, { value: "risha", label: "En ligne sur Risha" }, { value: "both", label: "Destock et Market" }, { value: "none", label: "Hors ligne" }]} />
         <SelectField className="sm:w-40" value={f} onChange={setF} options={[{ value: "all", label: "Tout le stock" }, { value: "low", label: "Stock bas" }, { value: "out", label: "En rupture" }]} />
         <SelectField className="sm:w-40" value={sort} onChange={setSort} options={[{ value: "recent", label: "Plus récents" }, { value: "stock", label: "Stock croissant" }, { value: "name", label: "Nom A→Z" }]} />
       </div>
       <Card className="py-0">
         <Table>
-          <TableHeader><TableRow><TableHead className="pl-4">Produit</TableHead><TableHead>Catégorie</TableHead><TableHead className="text-right">Stock</TableHead><TableHead>Destock (gros)</TableHead><TableHead>Market (détail)</TableHead></TableRow></TableHeader>
+          <TableHeader><TableRow><TableHead className="pl-4">Produit</TableHead><TableHead>Catégorie</TableHead><TableHead className="text-right">Stock</TableHead><TableHead>Destock (gros)</TableHead><TableHead>Market (détail)</TableHead><TableHead>Risha (parfums)</TableHead></TableRow></TableHeader>
           <TableBody>
             {rows.map(p => (
               <TableRow key={p.id} className="cursor-pointer" onClick={() => go("produits/" + p.id)}>
@@ -59,9 +59,10 @@ export function ProductsPage({ initialFilter }: { initialFilter: string }) {
                 <TableCell className="text-right"><StockBadge p={p} /></TableCell>
                 <TableCell>{p.destock.active ? <div className="flex flex-col items-start gap-1"><Status tone="ds">En ligne</Status><span className="text-xs text-muted-foreground">{p.destock.status === "disponible" ? eur(p.destock.lotPrice) + " / lot" : DS_ST[p.destock.status || ""]}</span></div> : <Status tone="mute">Hors ligne</Status>}</TableCell>
                 <TableCell>{p.market.active ? <div className="flex flex-col items-start gap-1"><Status tone="mk">En ligne</Status><span className="text-xs text-muted-foreground">{eur(p.market.price)} TTC</span></div> : <Status tone="mute">Hors ligne</Status>}</TableCell>
+                <TableCell>{p.risha?.active ? <div className="flex flex-col items-start gap-1"><Status tone="rs">En ligne</Status><span className="text-xs text-muted-foreground">{eur(p.risha.price)} TTC</span></div> : <Status tone="mute">{p.risha ? "Hors ligne" : "—"}</Status>}</TableCell>
               </TableRow>
             ))}
-            {!rows.length && <EmptyRow cols={5}>Aucun produit</EmptyRow>}
+            {!rows.length && <EmptyRow cols={6}>Aucun produit</EmptyRow>}
           </TableBody>
         </Table>
       </Card>

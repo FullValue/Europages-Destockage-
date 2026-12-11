@@ -27,7 +27,7 @@ export function AppSidebar({ current }: { current: string }) {
           <SidebarMenuButton size="lg" asChild>
             <a href="#/">
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary font-semibold text-sidebar-primary-foreground">C</div>
-              <div className="grid flex-1 text-left text-sm leading-tight"><span className="truncate font-semibold">Compack</span><span className="truncate text-xs text-muted-foreground">Destock · Market</span></div>
+              <div className="grid flex-1 text-left text-sm leading-tight"><span className="truncate font-semibold">Compack</span><span className="truncate text-xs text-muted-foreground">Destock · Market · Risha</span></div>
             </a>
           </SidebarMenuButton>
         </SidebarMenuItem></SidebarMenu>
@@ -53,6 +53,7 @@ export function AppSidebar({ current }: { current: string }) {
         <SidebarMenu>
           <SidebarMenuItem><SidebarMenuButton asChild tooltip="Site Destock"><a href="/destock/" target="_blank" rel="noreferrer"><ExternalLink /><span>Site Destock</span></a></SidebarMenuButton></SidebarMenuItem>
           <SidebarMenuItem><SidebarMenuButton asChild tooltip="Site Market"><a href="/market/" target="_blank" rel="noreferrer"><ExternalLink /><span>Site Market</span></a></SidebarMenuButton></SidebarMenuItem>
+          <SidebarMenuItem><SidebarMenuButton asChild tooltip="Site Risha"><a href="/risha/" target="_blank" rel="noreferrer"><ExternalLink /><span>Site Risha</span></a></SidebarMenuButton></SidebarMenuItem>
           <SidebarMenuItem><SidebarMenuButton asChild isActive={current === "parametres"} tooltip="Paramètres"><a href="#/parametres" onClick={() => setOpenMobile(false)}><Settings /><span>Paramètres</span></a></SidebarMenuButton></SidebarMenuItem>
           <SidebarMenuItem><SidebarMenuButton tooltip="Déconnexion" onClick={async () => { await api("logout", "POST"); location.reload() }}><LogOut /><span>Déconnexion</span></SidebarMenuButton></SidebarMenuItem>
         </SidebarMenu>

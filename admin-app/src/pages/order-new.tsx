@@ -36,7 +36,7 @@ export function OrderNewPage() {
   const partial = (p: Product) => site === "destock" && !!p.destock.lotQty && p.stock < p.destock.lotQty
   const def = (p: Product) => {
     if (partial(p)) return Math.round((p.destock.lotPrice || 0) / p.destock.lotQty! * p.stock * 100) / 100
-    return (site === "destock" ? p.destock.lotPrice : p.market.price) ?? null
+    return (site === "destock" ? p.destock.lotPrice : site === "risha" ? p.risha?.price : p.market.price) ?? null
   }
   const up = (k: number, patch: Partial<Line>) => setLines(ls => ls.map((l, i) => (i === k ? { ...l, ...patch } : l)))
   const total = lines.reduce((s, l) => { const p = prods.find(x => x.id === l.productId); return s + (+l.price || (p ? def(p) || 0 : 0)) * (p && partial(p) ? 1 : +l.qty || 0) }, 0) + (+ship || 0)
@@ -58,7 +58,7 @@ export function OrderNewPage() {
         <Card className="xl:col-span-2">
           <CardHeader><CardTitle>Commande</CardTitle></CardHeader>
           <CardContent className="grid gap-4">
-            <Tabs value={site} onValueChange={v => setSite(v as Site)}><TabsList><TabsTrigger value="destock">Destock · par lot, HT</TabsTrigger><TabsTrigger value="market">Market · à l'unité, TTC</TabsTrigger></TabsList></Tabs>
+            <Tabs value={site} onValueChange={v => setSite(v as Site)}><TabsList><TabsTrigger value="destock">Destock · par lot, HT</TabsTrigger><TabsTrigger value="market">Market · à l'unité, TTC</TabsTrigger><TabsTrigger value="risha">Risha · parfums, TTC</TabsTrigger></TabsList></Tabs>
             <Table>
               <TableHeader><TableRow><TableHead>Produit</TableHead><TableHead className="w-20">Qté</TableHead><TableHead className="w-28">Prix</TableHead><TableHead className="text-right">Stock</TableHead><TableHead className="w-10" /></TableRow></TableHeader>
               <TableBody>
